@@ -149,6 +149,7 @@ Frontend runs on http://localhost:3000, backend on http://localhost:8000. For de
 | `npm run client`       | Frontend only                              |
 | `npm run build`        | Production build of client                 |
 | `npm run install:all`  | Install deps in root, server and client    |
+| `npm run check`        | Format check, client lint and build, tests |
 | `npm run format`       | Format all JS/CSS with Prettier            |
 | `npm run format:check` | Check formatting without writing           |
 

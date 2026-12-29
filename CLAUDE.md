@@ -9,10 +9,7 @@ Public MERN travel journal: a React client in `client/` and an Express and Mongo
 ```
 npm run install:all
 npm run dev                          # API on 8000, client on 3000
-npm run format:check                 # CI checks formatting
-npm --prefix client run lint
-npm --prefix client run build
-npm --prefix server test             # in-memory MongoDB, no .env needed
+npm run check                        # formatting, client lint and build, server tests (in-memory MongoDB, no .env needed)
 npm --prefix client run dev:demo     # the demo at localhost:3000/tour-vibes/, no server needed
 npm --prefix client run build:demo   # the GitHub Pages build
 docker compose up --build            # MongoDB, API and built client
@@ -23,7 +20,7 @@ docker compose up --build            # MongoDB, API and built client
 ## Not visible in the code
 
 - A push to `main` that touches `client/**`, `server/seed/**` or `pages.yml` deploys the demo to GitHub Pages.
-- CI also runs a Docker compose smoke test: seed, the demo login and a password login.
+- CI runs `npm run check` and a Docker compose smoke test: seed, the demo login and a password login.
 - The `.claude/launch.json` entry `demo-preview` serves the last demo build, so run `build:demo` first.
 
 ## Gotchas

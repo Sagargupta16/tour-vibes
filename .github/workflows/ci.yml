@@ -6,19 +6,8 @@ on:
 permissions:
    contents: read
 jobs:
-   client:
-      uses: Sagargupta16/shared-workflows/.github/workflows/node-ci.yml@main
-      with:
-         working-directory: client
-         run-tests: false
-   server:
-      uses: Sagargupta16/shared-workflows/.github/workflows/node-ci.yml@main
-      with:
-         working-directory: server
-         # node:test + supertest against an in-memory MongoDB (mongodb-memory-server)
-         run-tests: true
-   format:
-      name: Prettier
+   check:
+      name: Check
       runs-on: ubuntu-latest
       steps:
          - uses: actions/checkout@v6
@@ -26,8 +15,12 @@ jobs:
            with:
               node-version-file: .nvmrc
               cache: npm
+              cache-dependency-path: '**/package-lock.json'
          - run: npm ci --ignore-scripts
-         - run: npm run format:check
+         - run: npm --prefix client ci
+         - run: npm --prefix server ci
+         # Prettier, client lint and build, server tests on an in-memory MongoDB
+         - run: npm run check
    docker:
       name: Docker compose smoke test
       runs-on: ubuntu-latest

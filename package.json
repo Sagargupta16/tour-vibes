@@ -9,6 +9,7 @@
     "client": "cd client && npm start",
     "install:all": "npm install && cd server && npm install && cd ../client && npm install",
     "build": "cd client && npm run build",
+    "check": "npm run format:check && npm --prefix client run lint && npm --prefix client run build && npm --prefix server test",
     "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\" --ignore-path .prettierignore",
     "format:check": "prettier --check \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\" --ignore-path .prettierignore"
   },
