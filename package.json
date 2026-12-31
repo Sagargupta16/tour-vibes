@@ -18,6 +18,6 @@
     "prettier": "^3.8.1"
   },
   "overrides": {
-    "shell-quote": "1.12.0"
+    "shell-quote": "1.12.1"
   }
 }
