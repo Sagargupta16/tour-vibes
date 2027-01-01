@@ -115,6 +115,19 @@ test('an upload over 5MB is a 413, a non-image upload is ignored', async () => {
    assert.equal(gif.body.message, 'No image provided');
 });
 
+test('bracketed field names and too many fields are a 400 on the upload routes', async () => {
+   const alice = await createUser('Alice');
+   const before = listImages().size;
+   const nested = await createPost(alice, { 'tags[1000]': 'x' });
+   const many = await createPost(
+      alice,
+      Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`f${i}`, 'x']))
+   );
+   const profile = await request(app).put('/auth/profile').set(auth(alice)).field('name[1]', 'x');
+   assert.deepEqual([nested.status, many.status, profile.status], [400, 400, 400]);
+   assert.equal(listImages().size, before);
+});
+
 test('a malformed id is a 400, not a 500', async () => {
    const alice = await createUser('Alice');
    const paths = [

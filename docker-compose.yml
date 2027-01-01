@@ -4,8 +4,9 @@
 #   docker compose run --rm api npm run seed     (optional demo journals)
 #   docker compose run --rm -e DEMO_PASSWORD=... api npm run seed   (choose the demo password)
 #
-# Then open http://localhost:3000. JWT_SECRET falls back to a local-only value;
-# set your own (JWT_SECRET=... docker compose up) before exposing this anywhere.
+# Then open http://localhost:3000. JWT_SECRET falls back to a value anyone can read
+# here, so the API port is open to this machine only; set your own secret
+# (JWT_SECRET=... docker compose up) before you open it to others.
 services:
   mongo:
     image: mongo:8
@@ -32,7 +33,7 @@ services:
       DEMO_EMAIL: demo@demo.tourvibes.dev
       PORT: "8000"
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - uploads:/app/images
     depends_on:
