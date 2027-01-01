@@ -26,8 +26,10 @@ const fileFilter = (req, file, cb) => {
 
 // Mounted per route, after isAuth, so only signed-in users on the three upload
 // routes (create post, update post, update profile) can write to disk.
+// The forms send at most 8 flat text fields. multer puts no limit on either by default,
+// and name[4294967294] becomes an array that long, which then blocks the validators.
 module.exports = multer({
    storage: fileStorage,
    fileFilter,
-   limits: { fileSize: 5 * 1024 * 1024 }
+   limits: { fileSize: 5 * 1024 * 1024, fields: 20, fieldNestingDepth: 0 }
 }).single('image');

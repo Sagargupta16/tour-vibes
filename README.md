@@ -10,7 +10,7 @@ A full-stack travel journal web application built with the MERN stack. Share tra
 
 **Live demo: [sagargupta.online/tour-vibes](https://sagargupta.online/tour-vibes/)** -- the whole app on GitHub Pages with an in-browser mock of the API, so there is no server behind it: browse without an account, then tap **Explore the live demo** to post, like and comment. What you add stays in your browser. `docker compose up --build` runs the real stack locally, and `npm run seed` fills it with the same demo journals.
 
-Started in March 2023 and since rebuilt end to end: React 19 + Vite 8 on the front, an Express 5 REST API on Mongoose 9 at the back, JWT auth, image uploads, likes, comments, tags, full-text search, traveler pages and a map of every pinned journal. Anyone can read; the backend checks ownership before every post edit or delete and every comment delete, rate-limits every API route, and accepts uploads only after authentication. 52 API tests run against an in-memory MongoDB on every push.
+Started in March 2023 and since rebuilt end to end: React 19 + Vite 8 on the front, an Express 5 REST API on Mongoose 9 at the back, JWT auth, image uploads, likes, comments, tags, full-text search, traveler pages and a map of every pinned journal. Anyone can read; the backend checks ownership before every post edit or delete and every comment delete, rate-limits every API route, and accepts uploads only after authentication. 53 API tests run against an in-memory MongoDB on every push.
 
 ## Screenshots
 
@@ -114,7 +114,7 @@ docker compose up --build
 docker compose run --rm api npm run seed   # optional: demo journals
 ```
 
-Open http://localhost:3000 and use **Try the demo account** on the login page. It calls `POST /auth/demo`, which signs in as `demo@demo.tourvibes.dev` because compose sets `DEMO_EMAIL` on the API, so no demo password is stored anywhere. To sign in through the form instead, seed with your own password (`docker compose run --rm -e DEMO_PASSWORD=... api npm run seed`); without it the demo users get a random password that is never logged. Compose starts MongoDB 8, the API on port 8000 and the built client behind nginx on port 3000, with uploads and data in named volumes. It falls back to a local-only `JWT_SECRET`; set your own (`JWT_SECRET=... docker compose up`) before exposing it anywhere.
+Open http://localhost:3000 and use **Try the demo account** on the login page. It calls `POST /auth/demo`, which signs in as `demo@demo.tourvibes.dev` because compose sets `DEMO_EMAIL` on the API, so no demo password is stored anywhere. To sign in through the form instead, seed with your own password (`docker compose run --rm -e DEMO_PASSWORD=... api npm run seed`); without it the demo users get a random password that is never logged. Compose starts MongoDB 8, the API on port 8000 and the built client behind nginx on port 3000, with uploads and data in named volumes. It falls back to a `JWT_SECRET` that is public in this repo, so the API port is open to your own machine only; set your own (`JWT_SECRET=... docker compose up`) before you change that.
 
 ### Without Docker
 
@@ -204,9 +204,9 @@ Every `GET` is public (a token is optional, a bad one is a 401); every other met
 
 ## Testing
 
-`npm test` in `server/` runs 52 tests with `node:test` and supertest against the real Express app and an in-memory MongoDB (mongodb-memory-server). CI runs them on every push. They cover:
+`npm test` in `server/` runs 53 tests with `node:test` and supertest against the real Express app and an in-memory MongoDB (mongodb-memory-server). CI runs them on every push. They cover:
 
-- Security regressions: anonymous uploads never touch disk, a user cannot hijack and delete another user's image, cross-user edit and delete are 403, one login error for unknown email and wrong password, a NoSQL operator in place of the email is rejected, a wrong current password is a 422 that keeps the session, uploads over 5MB are a 413, a malformed id is a 400, every route sends rate-limit headers, the demo login is off without `DEMO_EMAIL`
+- Security regressions: anonymous uploads never touch disk, a user cannot hijack and delete another user's image, cross-user edit and delete are 403, one login error for unknown email and wrong password, a NoSQL operator in place of the email is rejected, a wrong current password is a 422 that keeps the session, uploads over 5MB are a 413, nested or too many form fields are a 400, a malformed id is a 400, every route sends rate-limit headers, the demo login is off without `DEMO_EMAIL`
 - Feed behaviour: create with tags and pin, validation, newest/oldest/popular sorts, tag filter, pagination, text search, likes, comments, delete cascade
 - The map query: bounding boxes, a box across the antimeridian, world-wide boxes, malformed or blank `bbox`
 - Public reads: every public route answers anonymously, every write is a 401 without a token, a garbage or expired token is a 401 even on a public read, and the public profile has no email

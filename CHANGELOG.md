@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.9.2 - 2027-01-01
+
+### Fixed
+
+- The three upload routes take at most 20 text fields, and a field name with brackets is a 400. One small request with a name like `name[4294967294]` held up the whole API for minutes, and unlimited fields filled its memory. The app's own forms send at most 8 flat fields
+- `docker compose up` opens the API port to this machine only. It was open to the whole network while `JWT_SECRET` fell back to the value in `docker-compose.yml`, so anyone on it could act as any user
+- `SECURITY.md` lists 0.9.x as the supported version
+
 ## v0.9.1 - 2026-10-24
 
 ### Fixed
